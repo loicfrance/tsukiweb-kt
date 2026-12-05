@@ -3,9 +3,9 @@ import '@features/gallery/styles/gallery.scss'
 import * as m from "motion/react-m"
 import { AnimatePresence, Variants } from 'motion/react'
 import { TabsBar } from '@tsukiweb/common/ui-core'
-import GalleryImage from 'features/gallery/components/GalleryImage'
+import GalleryImage, { GalleryTotal } from 'features/gallery/components/GalleryImage'
 import { audio } from 'engine/audio'
-import { GalleryTotal } from 'features/gallery/components/GalleryComponents'
+import { useGalleryViewer } from 'features/gallery/hooks/useGalleryViewer'
 import { useQueryParam } from '@tsukiweb/common/hooks'
 import { settings } from 'engine/settings';
 import cg from 'features/gallery/utils/gallery';
@@ -41,12 +41,13 @@ const GalleryScreen = () => {
 	const strings = useStrings()
 	const [selectedTab, setSelectedTab] = useQueryParam<GalleryImg['group']>("tab", "ren")
 	const rootRef = useRef<HTMLDivElement>(null)
+	const [showViewer, viewer] = useGalleryViewer()
 
-	const tabImages: string[] = useMemo(() => {
-		const imagesTmp = cg.getByGroup(selectedTab)
-		
-		return imagesTmp.filter(image => !cg.getImg(image).altOf)
-	}, [selectedTab])
+	const tabImages = useMemo(() =>
+		cg.getByGroup(selectedTab)
+			.filter(image => !cg.getImg(image).altOf)
+			.map(image => ({ image, ...getImgDetails(image) }))
+	, [selectedTab, settings.unlockEverything])
 
 	const tabs = Array.from(galleryTabs, char => ({
 		label: strings.characters[char],
@@ -70,8 +71,9 @@ const GalleryScreen = () => {
 						animate="show"
 						exit="hidden"
 						className="gallery-container">
-						{tabImages?.map(image => {
-							const {alts, shownAlts} = getImgDetails(image)
+						{tabImages.map(({image, alts, shownAlts}) => {
+							const total = alts.length > 1 &&
+								<GalleryTotal nbUnlocked={shownAlts.length} nbTotal={alts.length} />
 
 							if (shownAlts.length > 0) {
 								const mainImage = shownAlts[0]
@@ -80,30 +82,24 @@ const GalleryScreen = () => {
 									<GalleryImage
 										key={image}
 										image={mainImage}
-										gallery={alts}
-										galleryUnlocked={shownAlts}
-										blurred={cg.shouldBlur(mainImage)}
-										showTotal={true}
-										getGalleryImg={cg.getImg}
+										onClick={() => showViewer(mainImage, alts, shownAlts)}
 										nav-auto={1}
-									/>
+									>
+										{total}
+									</GalleryImage>
 								)
 							}
 
 							return (
 								<div key={image} className="placeholder" tabIndex={0} nav-auto={1}>
-									{alts.length > 1 &&
-										<GalleryTotal
-											nbUnlocked={shownAlts.length}
-											nbTotal={alts.length}
-										/>
-									}
+									{total}
 								</div>
 							)
 						})}
 					</m.div>
 				</AnimatePresence>
 			</section>
+			{viewer}
 		</div>
 	)
 }
