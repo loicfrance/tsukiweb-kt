@@ -1,0 +1,193 @@
+{
+  "translation": {
+    "name": "Berunkasuteru",
+    "desc": "基於日文原版重譯，發布日期：2026/12/01。若發現問題，歡迎[url='https://github.com/loicfrance/tsukiweb-kt/issues/4']在這裡回報[/url]。",
+    "url": "",
+    "vndb": ""
+  },
+  "disclaimer": [
+    "本作是 TYPE-MOON 於2001年發行的視覺小說《歌月十夜》的網頁版。",
+    "本作含成人內容，限年滿18歲的讀者閱讀。"
+  ],
+  "title": {
+    "start": "開始遊戲",
+    "resume": "繼續遊戲",
+    "load": "讀取存檔",
+    "config": "設定",
+    "extra": "附加內容",
+    "about": {
+      "port": "本作是 TYPE-MOON 於2001年發行的視覺小說《歌月十夜》的網頁版。",
+      "project": "本專案託管於 %0GitHub%1，歡迎點選星號支持專案，或參與開發。",
+      "feedback": "可在%0這裡%1提供意見或回報問題。",
+      "data": "遊戲資料儲存在目前的瀏覽器中。可在%0這裡%1管理資料。"
+    },
+    "install": "安裝應用程式",
+    "share": "分享",
+    "copied": "已複製"
+  },
+  "extra": {
+    "gallery": "畫廊",
+    "scenes": "流程圖",
+    "summer-fes": "夏日祭",
+    "dreams": "夢十夜",
+    "help": "教教我吧！知得留老師！",
+    "help-lesson": "第%0課",
+    "help-bonus": "附加內容",
+    "daily-messages": "今日一言",
+    "daily-messages-random": "隨機留言",
+    "daily-messages-dates": "特殊日期"
+  },
+  "config": {
+    "on": "開啟",
+    "off": "關閉",
+    "reset": "還原預設值",
+    "default": "預設",
+    "tab-game": "遊戲",
+    "tab-audio": "音訊",
+    "tab-controls": "操作",
+    "tab-advanced": "進階",
+    "volume-master": "主音量",
+    "volume-track": "背景音樂音量",
+    "volume-se": "音效音量",
+    "volume-title-track": "標題音樂音量",
+    "volume-system-se": "系統音效音量",
+    "track-source": "音樂版本",
+    "track-sources": {
+      "original": "原版（2001）",
+      "tsukibako": "月箱版（2003）"
+    },
+    "track-source-help": [
+      "[b]原版[/b]：2001年正式版的原聲音樂。",
+      "[b]月箱版[/b]：2003年《月姬》《PLUS-DISC》《歌月十夜》合輯收錄的混音版音樂。"
+    ],
+    "auto-mute": "離開應用程式時靜音",
+    "ratio": "畫面比例",
+    "ratio-auto": "自動",
+    "ratio-4-3": "4:3",
+    "ratio-16-9": "16:9",
+    "text-speed": "每字顯示間隔：%0毫秒",
+    "text-speed-test": "醒來時有些頭暈。",
+    "auto-play-delay-text": "自動播放文字停留時間：%0秒",
+    "auto-play-delay-page": "自動播放翻頁間隔：%0秒",
+    "adult-title": "成人內容設定",
+    "adult-blur": "模糊畫面",
+    "adult-blur-help": [
+      "為成人場景的圖片新增模糊效果。"
+    ],
+    "adult-warn": "進入成人場景前顯示提示",
+    "fullscreen": "全螢幕",
+    "daily-message": "今日一言",
+    "language": "語言",
+    "show-locked-content": "顯示未解鎖內容",
+    "show-locked-content-help": [
+      "顯示完整畫廊、流程圖等內容。",
+      "可隨時開啟或關閉。"
+    ],
+    "smooth-flashes": "減弱畫面閃動",
+    "smooth-flashes-low": "低",
+    "smooth-flashes-high": "高",
+    "smooth-flashes-help": [
+      "切換背景時使用淡入效果。",
+      "淡入時間為0.08秒（%0）或0.15秒（%1）。"
+    ],
+    "game-font": "遊戲正文字型",
+    "game-font-help": [
+      "遊戲內建預設字型。",
+      "輸入字型名稱即可切換。優先從 %0 載入，找不到時會嘗試使用裝置上的字型。"
+    ],
+    "display-badges": "顯示好感度與劇情標記",
+    "data": "資料管理",
+    "data-export": "匯出資料",
+    "data-import": "匯入資料",
+    "data-erase": "清空資料",
+    "data-erase-warning": "要刪除所有存檔並還原預設設定嗎？",
+    "data-erase-confirm": "所有存檔都已刪除。此時離開遊戲，裝置上便不會留下遊戲資料。變更設定或開始新遊戲後，資料會再次儲存。",
+    "len-images": "管理蓮的圖片",
+    "controls": {
+      "next": "繼續",
+      "graphics": "顯示或隱藏文字",
+      "back": "返回、顯示或隱藏選單",
+      "bg_move": "移動背景圖片",
+      "auto_play": "自動播放",
+      "page_nav": "下一頁或上一頁",
+      "history": "顯示或隱藏回顧紀錄",
+      "flowchart": "顯示或隱藏流程圖",
+      "load": "開啟讀檔介面",
+      "save": "開啟存檔介面",
+      "q_save": "快速存檔",
+      "q_load": "快速讀檔",
+      "config": "開啟設定介面",
+      "_hold": "按住",
+      "_layer-text": "顯示文字時",
+      "_layer-graphics": "畫面模式下",
+      "_layer-menu": "選單開啟時"
+    }
+  },
+  "saves": {
+    "title-load": "讀取存檔",
+    "title-save": "儲存進度",
+    "create": "建立存檔",
+    "empty": "目前沒有存檔。",
+    "import": "要匯入存檔檔案嗎？",
+    "export": "匯出存檔",
+    "delete": "刪除存檔",
+    "delete-warning": "要刪除這個存檔嗎？",
+    "overwrite-warning": "要覆蓋這個存檔嗎？",
+    "quick-save": "快速存檔",
+    "local-storage-warning": "存檔和設定會儲存在目前的瀏覽器中。如果長時間未使用，瀏覽器可能會清除這些資料。請定期匯出備份。",
+    "local-storage-last-export": "上次完整匯出資料：%0",
+    "progress-discard": "要放棄目前進度嗎？",
+    "progress-new": "從頭開始",
+    "progress-start-hint": "選擇開始新一輪遊戲的進度。",
+    "progress-save-hint": "選擇本輪進度的儲存位置。"
+  },
+  "game": {
+    "skip-viewed": "你已讀過這段劇情。",
+    "skip-hcontent": "這段劇情含成人內容。",
+    "skip-prompt": "要跳過嗎？",
+    "toast-qsave": "快速存檔成功",
+    "toast-qload": "快速讀檔成功",
+    "toast-load-success": "讀檔成功",
+    "toast-save-fail": "存檔失敗",
+    "toast-load-fail": "讀檔失敗",
+    "toast-autoplay-stop": "已停止自動播放"
+  },
+  "menu": {
+    "graphics": "畫面",
+    "history": "回顧紀錄",
+    "save": "存檔",
+    "load": "讀檔",
+    "config": "設定",
+    "auto-play": "自動播放",
+    "ffw": "快轉",
+    "title": "返回標題",
+    "q-save": "快速存檔",
+    "q-load": "快速讀檔",
+    "copy-scene-url": "分享場景"
+  },
+  "history": {
+    "load-warning": "要回到這一幕嗎？尚未儲存的進度將會遺失。",
+    "load": "回到此處",
+    "skipped": "已跳過場景 %0"
+  },
+  "characters": {
+    "aki": "秋葉",
+    "ark": "愛爾奎特",
+    "cel": "希耶爾",
+    "his": "翡翠",
+    "koha": "琥珀",
+    "seo": "瀨尾晶",
+    "ren": "蓮",
+    "yume": "夢"
+  },
+  "yes": "是",
+  "no": "否",
+  "ok": "確定",
+  "back": "返回",
+  "close": "關閉",
+  "hint-confirm": "確認",
+  "hint-navigate": "切換",
+  "later": "稍後",
+  "operation-failed": "操作失敗",
+  "operation-successful": "操作成功"
+}

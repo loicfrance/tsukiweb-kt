@@ -40,18 +40,18 @@
     "last-update": "2026-11-20",
     "fallback": "en-forte"
   },
-  "zh-kid": {
+  "zh-berun": {
     "locale": "zh-CN",
     "display-name": "🇨🇳 简体中文",
-    "dir": "./zh-kid",
-    "last-update": "2026-11-30",
+    "dir": "./zh-berun",
+    "last-update": "2026-12-01",
     "fallback": "jp"
   },
-  "zh-tw-kid": {
+  "zh-tw-berun": {
     "locale": "zh-TW",
     "display-name": "🇨🇳 繁體中文",
-    "dir": "./zh-tw-kid",
-    "last-update": "2026-11-30",
+    "dir": "./zh-tw-berun",
+    "last-update": "2026-12-01",
     "fallback": "jp"
   }
 }
