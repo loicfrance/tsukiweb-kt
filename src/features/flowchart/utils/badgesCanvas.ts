@@ -147,8 +147,8 @@ function fillStyle(ctx: CanvasRenderingContext2D, fill: BadgeFill, style: StyleR
 	if (!gradient) {
 		const [left, top, right, bottom] = bbox
 		gradient = ctx.createLinearGradient(left, bottom, right, top)
-		gradient.addColorStop(0, style.color(`color-mix(in oklch, var(--color-${fill}) 80%, white)`))
-		gradient.addColorStop(1, style.color(`color-mix(in oklch, var(--color-${fill}) 80%, black)`))
+		gradient.addColorStop(0, style.color(`var(--color-${fill}-light)`))
+		gradient.addColorStop(1, style.color(`var(--color-${fill}-dark)`))
 		cache.set(key, gradient)
 	}
 	return gradient

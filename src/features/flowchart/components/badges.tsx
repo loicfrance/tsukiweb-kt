@@ -98,8 +98,8 @@ export const pointPersists = (point: PointId) =>
 export const BADGES_DEFINES = <defs>
   {GRADIENT_CHARS.map(char =>
     <linearGradient key={char} id={`${char}_grad`} x1="0" x2="1" y1="1" y2="0">
-      <stop offset="0" stopColor={`color-mix(in oklch, var(--color-${char}) 80%, white)`} />
-      <stop offset="1" stopColor={`color-mix(in oklch, var(--color-${char}) 80%, black)`} />
+      <stop offset="0" stopColor={`var(--color-${char}-light)`} />
+      <stop offset="1" stopColor={`var(--color-${char}-dark)`} />
     </linearGradient>
   )}
   {Object.entries(BADGE_PATHS.icons).map(([name, d]) =>
