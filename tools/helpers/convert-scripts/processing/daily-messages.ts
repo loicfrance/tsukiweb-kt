@@ -6,7 +6,7 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { logger } from '@tsukiweb/common/tools/utils/logger.ts'
-import { fullscripts, loadLangPreprocess, outputPathPrefix } from './fullscripts.ts'
+import { listFullscripts, loadLangPreprocess, outputPathPrefix } from './fullscripts.ts'
 import { rawFixHelpers } from '@tsukiweb/common/tools/convert-scripts/raw_fixes.ts'
 
 const ENTRY_LABEL = 'select_message'
@@ -274,6 +274,7 @@ function processSingleScript(folder: string, filename: string) {
 }
 
 export function main() {
+	const fullscripts = listFullscripts()
 	const totalScripts = fullscripts.length
 	let processedCount = 0
 	for (const [folder, filename] of fullscripts) {

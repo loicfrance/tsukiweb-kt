@@ -12,7 +12,7 @@ import { logger } from '@tsukiweb/common/tools/utils/logger.ts';
 import { fixContexts } from '../utils/context.ts';
 import { processVarName, isSceneLabel, preprocessRawScript } from './common.ts';
 import { isCmd, processCondition } from '@tsukiweb/common/tools/convert-scripts/utils.ts';
-import { fullscripts, loadLangPreprocess, outputPathPrefix } from './fullscripts.ts';
+import { listFullscripts, loadLangPreprocess, outputPathPrefix } from './fullscripts.ts';
 import { rawFixHelpers } from '@tsukiweb/common/tools/convert-scripts/raw_fixes.ts';
 
 const outputDir = 'scenes'
@@ -641,6 +641,7 @@ export function main() {
 	}).filter(x=>x != null))
 
 	//2. Extract scenes, fix start contexts
+	const fullscripts = listFullscripts()
 	const totalScripts = fullscripts.length
 	let processedCount = 0
 	for (const [folder, filename] of fullscripts) {
