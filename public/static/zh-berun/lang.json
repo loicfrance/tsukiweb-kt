@@ -1,7 +1,7 @@
 {
   "translation": {
     "name": "Berunkasuteru",
-    "desc": "基于日文原版重译，发布日期：2026/12/01。如发现问题，欢迎[url='https://github.com/loicfrance/tsukiweb-kt/issues/4']在这里反馈[/url]。",
+    "desc": "基于日文原版重译，更新日期：2026/12/26。如发现问题，欢迎[url='https://github.com/loicfrance/tsukiweb-kt/issues/4']在这里反馈[/url]。",
     "url": "",
     "vndb": ""
   },
@@ -30,7 +30,7 @@
     "scenes": "流程图",
     "summer-fes": "夏日祭",
     "dreams": "梦十夜",
-    "help": "教教我吧！知得留老师！",
+    "help": "教教我吧，知得留老师！",
     "help-lesson": "第%0课",
     "help-bonus": "附加内容",
     "daily-messages": "今日一言",

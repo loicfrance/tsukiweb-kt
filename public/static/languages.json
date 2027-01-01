@@ -44,14 +44,14 @@
     "locale": "zh-CN",
     "display-name": "🇨🇳 简体中文",
     "dir": "./zh-berun",
-    "last-update": "2026-12-01",
+    "last-update": "2026-12-26",
     "fallback": "jp"
   },
   "zh-tw-berun": {
     "locale": "zh-TW",
     "display-name": "🇨🇳 繁體中文",
     "dir": "./zh-tw-berun",
-    "last-update": "2026-12-01",
+    "last-update": "2026-12-26",
     "fallback": "jp"
   }
 }

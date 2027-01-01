@@ -6,18 +6,34 @@
  * @returns {string|null} the changed script, or null if no change was made
  */
 export function fullscript_fixes(text, helpers) {
-    return null;
+    // These unfinished sentences pause before the next line or sprite change.
+    // An em dash alone does not trigger clickstr.
+    return text.replace(/(?:慢悠悠地|更何况|慢慢地|说到底|再清楚不过|我忽然觉得|而祭典一结束)———$/gm, "$&@");
 }
 
-/**
- * Make changes on blocks that are easier to do here than
- * on the raw text. The changes are performed after all automatic fixes.
- * Commands can be inserted as text, they will be converted to tokens afterwards.
- * @type {Record<string, (block: Block)=>void>}
- */
-export const block_fixes = {
-    //scene: (block)=> { /* block changes */ }
+// The converter inserts @ immediately after clickstr characters. Finish the
+// quotation before waiting, keeping the number of waits on each line intact.
+function closeBeforeClick(block) {
+    for (const [token, index] of block) {
+        if (typeof token.text !== "string") continue
+        const atPage = block.at(index + 1)?.cmd === "\\"
+        // In s532 the entire parenthetical question is a separate beat.
+        token.text = token.text
+            .replace(/（？@）。@$/, "@（？）。@")
+            .replace(/@([”’』》]，?|，)/g, (match, close, at, line) => {
+                // A trailing @ before a page break is removed by the converter.
+                if (atPage && at + match.length === line.length) return match
+                return close + "@"
+            })
+    }
 }
+
+/** @type {Record<string, (block: Block)=>void>} */
+export const block_fixes = Object.fromEntries([
+    "s24", "s25", "s26", "s55", "s56", "s84", "s88", "s130", "s135", "s199", "s225",
+    "s227", "s236", "s501", "s519", "s524", "s528", "s529",
+    "s532", "s533", "s535", "s536", "s537", "s539", "s542", "s543",
+].map(scene => [scene, closeBeforeClick]))
 
 /**
  * List the start and end pages at which eroskips must be placed in each scenes.
